@@ -33,12 +33,16 @@ Abbas Ali's personal site, built with Laravel for Rust 0.1. It's a small server-
 - Production build: `cargo build --release` and `npm run build`
 - Regenerate code highlighting CSS: `cargo run -- highlight:css`
 
+## Deployment
+
+Laravel Cloud, organisation Ranium Systems, application `abbasali.net`, environment `production` (Singapore). Pushing to `main` deploys, so CI and Cloud both run on every push. Full setup: `docs/decisions.md` §13.
+
 ## Gotchas
 
 - **No bundled docs.** The `laravel-rust` 0.1.0 crate doesn't ship its Markdown docs, so `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh` points at a missing folder. Read the guides on GitHub, e.g. `gh api 'repos/laravel/rust-framework/contents/docs/views.md?ref=0.x' -H 'Accept: application/vnd.github.raw'`. When the docs and the 0.1.0 API disagree, check the crate source in `~/.cargo/registry/src/*/laravel-rust*-0.1.0`.
 - **Trailing slashes.** `/blog` and `/blog/` are the same route. Registering both fails at startup.
 - **No catch-all routes.** A `/{page}/` route would shadow files in `public/` (robots.txt, favicon). Content pages are served by the fallback.
-- **Host check.** With `APP_ENV=production` the app only answers requests for the `APP_URL` host and returns 400 for others. Set `APP_URL` correctly when testing a release build locally.
+- **Host check.** With `APP_ENV=production` the app only answers trusted hosts (see `trusted_hosts` in `src/app.rs`) and returns 400 for others. Set `APP_URL` correctly when testing a release build locally.
 - **MiniJinja, not Jinja2.** There are no Python string methods: use `x is startingwith("..")`, not `x.startswith(..)`. Fixed `px` text sizes ignore the smaller print root size, which is why the print CSS overrides `.text-[15px]` and `.text-[17px]`.
 - **Session driver.** The app is built without database features, so `SESSION_DRIVER=database` makes it refuse to start. Keep `cookie`.
 - **Shell.** The owner's shell aliases `cp` and `rm` to interactive mode. Use `/bin/cp -f` and `/bin/rm -f` in scripts.

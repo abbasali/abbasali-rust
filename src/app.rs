@@ -10,7 +10,8 @@ pub fn configure() -> ApplicationBuilder {
         .with_routing(|routing, _| {
             routing.web(routes::web::routes).health("/up");
         })
-        .with_middleware(|middleware, _| {
+        .with_middleware(|middleware, config| {
+            middleware.trust_hosts(trusted_hosts(&config.app.url));
             middleware.web(|web| {
                 web.append(share_site);
             });
@@ -29,4 +30,31 @@ pub fn configure() -> ApplicationBuilder {
 
 pub fn create() -> Application {
     configure().create()
+}
+
+/// The site's own host and its subdomains, plus the Laravel Cloud vanity domain so it keeps working beside abbasali.net...
+fn trusted_hosts(app_url: &str) -> Vec<String> {
+    let host = app_url
+        .split("://")
+        .last()
+        .unwrap_or(app_url)
+        .split(['/', ':'])
+        .next()
+        .unwrap_or_default();
+
+    vec![host.to_owned(), format!("*.{host}"), "*.laravel.cloud".to_owned()]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::trusted_hosts;
+
+    #[test]
+    fn it_trusts_the_app_url_host_its_subdomains_and_laravel_cloud() {
+        assert_eq!(
+            trusted_hosts("https://abbasali.net"),
+            ["abbasali.net", "*.abbasali.net", "*.laravel.cloud"]
+        );
+        assert_eq!(trusted_hosts("http://localhost:8000")[0], "localhost");
+    }
 }

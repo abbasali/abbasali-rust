@@ -114,3 +114,19 @@ Only publish facts the owner confirmed or that his own sites state. Don't invent
 Content is in plain, first-person language: short sentences, everyday words, and no marketing phrases ("visionary", "passionate", "leverage", "journey"). The meta description is the one place that uses the third person.
 
 Draft new content in chat, get the owner's OK, then write the files.
+
+## 13. Laravel Cloud setup (Dec 2026)
+
+- **Application:** organisation Ranium Systems, application `abbasali.net`, environment `production`, region `ap-southeast-1` (Singapore). It deploys from `abbasali/abbasali-rust`, branch `main`, and push-to-deploy is on.
+- **Cloud address:** https://abbasalinet-production-dekjj2.laravel.cloud. It stays available beside the custom domain.
+- **Build:** `npm ci --audit false`, `npm run build`, `cargo build --release`.
+- **Start:** `/var/www/bin/abbasali-rust`. Laravel Rust listens on IPv6 `::` and Cloud's `PORT` by itself when `LARAVEL_CLOUD` is set, so don't set `SERVER_HOST` or `SERVER_PORT`. There are no migrations, so there's no deploy command.
+- **Environment variables:**
+  - set by us: `APP_NAME`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://abbasali.net`, `SESSION_DRIVER=cookie`, `CACHE_STORE=memory`, `QUEUE_CONNECTION=sync`
+  - set by Cloud: `APP_KEY`
+- **Hibernation** is on. The Rust binary starts fast, so cold starts are short.
+- **Trusted hosts:** production rejects hosts it doesn't trust. `src/app.rs` trusts the `APP_URL` host, its subdomains (so `www` works) and `*.laravel.cloud` (the vanity domain).
+- **Domain:**
+  - DNS for `abbasali.net` is on Cloudflare, DNS only.
+  - The domain was added with pre-verification and no downtime, and `www` redirects to the root.
+  - Keep the `_acme-challenge` CNAMEs forever (DNS only): Cloud uses them to renew certificates.
