@@ -1,0 +1,263 @@
+{
+    "basics": {
+        "name": "Abbas Ali",
+        "label": "Director, Ranium Systems",
+        "url": "https://abbasali.net",
+        "summary": "Developer and Director at Ranium Systems. I've built web apps since 2004, mostly with PHP and Laravel, and lead a team of 30. I also co-organize Laracon India, run the Laravel Nagpur meetup, and teach at Ramdeobaba University. Currently learning Rust.",
+        "location": {
+            "city": "Nagpur",
+            "region": "Maharashtra",
+            "countryCode": "IN"
+        },
+        "profiles": [
+            {
+                "network": "GitHub",
+                "username": "abbasali",
+                "url": "https://github.com/abbasali"
+            },
+            {
+                "network": "LinkedIn",
+                "username": "abbasali1",
+                "url": "https://www.linkedin.com/in/abbasali1/"
+            },
+            {
+                "network": "X",
+                "username": "_abbas",
+                "url": "https://x.com/_abbas"
+            }
+        ]
+    },
+    "work": [
+        {
+            "name": "Ranium Systems Pvt. Ltd.",
+            "position": "Director",
+            "url": "https://ranium.in",
+            "startDate": "2012-07",
+            "summary": "I started Ranium in 2012. We build web and mobile apps for clients around the world, and more and more of that work now includes AI features.",
+            "highlights": [
+                "Shipped 120+ projects for 100+ clients in healthcare, finance, education and e-commerce",
+                "Still write code most days: system design, Laravel back ends and AI integration",
+                "Built the iPhone, iPad and Apple Watch apps for Spluno",
+                "Built Laratix, a ticketing platform for conferences",
+                "Run a team of 30: hiring, mentoring and planning projects"
+            ]
+        },
+        {
+            "name": "Ramdeobaba University, Nagpur",
+            "position": "Adjunct Professor, School of Computer Science and Engineering",
+            "startDate": "2025",
+            "summary": "I teach Laravel and Vue.js to engineering students, focusing on how these tools are used on real projects. I built Evalyst to run quizzes and grade assignments for my classes.",
+            "highlights": []
+        },
+        {
+            "name": "Sanisoft Technologies",
+            "position": "Technical Manager",
+            "startDate": "2004-04",
+            "endDate": "2012-06",
+            "summary": "Led projects and teams building web applications.",
+            "highlights": []
+        }
+    ],
+    "volunteer": [
+        {
+            "organization": "Laracon India",
+            "position": "Co-organizer",
+            "url": "https://laracon.in",
+            "startDate": "2022-08",
+            "summary": "I look after speakers, talk selection and sponsors. Editions in Ahmedabad (2023), Udaipur (2024), Gandhinagar (2025) and Ahmedabad (2026). The 2027 edition is in Goa, 20–21 March.",
+            "highlights": [
+                "Ran a tech quiz at the 2023 and 2024 editions",
+                "Built an interactive game to help attendees meet each other at the 2025 edition",
+                "Hosted the LaraConnect networking session at the 2026 edition"
+            ]
+        },
+        {
+            "organization": "Laravel Nagpur",
+            "position": "Organizer",
+            "url": "https://laratix.com/o/laravel-nagpur",
+            "startDate": "2019-02",
+            "summary": "Monthly Laravel and AI meetups, now online for developers across India. 78 meetups so far.",
+            "highlights": []
+        }
+    ],
+    "projects": [
+        {
+            "name": "Laratix",
+            "url": "https://laratix.com",
+            "description": "Ticketing for conferences. Organizers connect their own Stripe or Razorpay account, so payments go straight to them. Has GST-ready invoices and an offline check-in app. Laracon India sells its tickets on it.",
+            "keywords": [
+                "Laravel",
+                "Closed source"
+            ]
+        },
+        {
+            "name": "Spluno",
+            "url": "https://spluno.com",
+            "description": "Ranium's app for splitting shared expenses in a group, on iPhone, iPad, Apple Watch and Android. I built the iOS and watchOS apps; another developer built the Android app.",
+            "keywords": [
+                "Swift",
+                "iOS",
+                "watchOS"
+            ],
+            "links": [
+                {
+                    "label": "App Store",
+                    "url": "https://apps.apple.com/in/app/spluno/id6737404920"
+                },
+                {
+                    "label": "Google Play",
+                    "url": "https://play.google.com/store/apps/details?id=in.ranium.spluno"
+                }
+            ]
+        },
+        {
+            "name": "Evalyst",
+            "url": "https://github.com/abbasali/evalyst",
+            "description": "Assessment app for programming courses: timed quizzes, AI grading of written and code answers, and grading of GitHub assignments.",
+            "keywords": [
+                "Laravel",
+                "Inertia",
+                "Vue",
+                "Open source"
+            ]
+        },
+        {
+            "name": "This website",
+            "description": "My personal site, built with Laravel Rust while I learn Rust.",
+            "keywords": [
+                "Rust",
+                "Laravel Rust"
+            ]
+        },
+        {
+            "name": "Healthcare documentation platform",
+            "description": "HIPAA-compliant web and mobile app for clinicians, with live transcription and AI-assisted notes. Technical lead for a Laravel and Vue team.",
+            "startDate": "2025",
+            "keywords": [
+                "Client work",
+                "AI",
+                "HIPAA"
+            ]
+        },
+        {
+            "name": "Healthcare management platform",
+            "description": "HIPAA-compliant platform for patient data and communication between providers. Technical lead.",
+            "startDate": "2023",
+            "endDate": "2025",
+            "keywords": [
+                "Client work",
+                "HIPAA"
+            ]
+        },
+        {
+            "name": "Business verification (KYB) platform",
+            "description": "Automates onboarding and ongoing risk checks for banks, marketplaces and payment companies. Technical lead for an API-first team.",
+            "startDate": "2020",
+            "keywords": [
+                "Client work",
+                "APIs"
+            ]
+        },
+        {
+            "name": "School learning platform",
+            "description": "Digital Bible curriculum used by schools in the US. Student and teacher apps, multimedia lessons, auto-graded tests, and links to Clever, Google Classroom and Salesforce. Technical lead.",
+            "startDate": "2014",
+            "keywords": [
+                "Client work",
+                "EdTech"
+            ]
+        }
+    ],
+    "skills": [
+        {
+            "name": "Back end",
+            "keywords": [
+                "PHP",
+                "Laravel",
+                "Laravel Cloud",
+                "REST APIs"
+            ]
+        },
+        {
+            "name": "Front end",
+            "keywords": [
+                "Vue.js",
+                "React",
+                "Inertia"
+            ]
+        },
+        {
+            "name": "Mobile",
+            "keywords": [
+                "Swift (iOS, iPadOS, watchOS)"
+            ]
+        },
+        {
+            "name": "AI",
+            "keywords": [
+                "LLM APIs",
+                "AI agents",
+                "MCP servers and clients",
+                "Hugging Face"
+            ]
+        },
+        {
+            "name": "Cloud",
+            "keywords": [
+                "AWS",
+                "Google Cloud",
+                "Azure"
+            ]
+        },
+        {
+            "name": "Learning",
+            "keywords": [
+                "Rust",
+                "Laravel Rust"
+            ]
+        },
+        {
+            "name": "Leadership",
+            "keywords": [
+                "Team building",
+                "Hiring",
+                "Mentoring",
+                "Project planning"
+            ]
+        },
+        {
+            "name": "Earlier work",
+            "keywords": [
+                "CakePHP",
+                "WordPress"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "RTM Nagpur University",
+            "area": "Mechanical Engineering",
+            "studyType": "B.E.",
+            "startDate": "1999",
+            "endDate": "2003"
+        }
+    ],
+    "languages": [
+        {
+            "language": "Hindi",
+            "fluency": "Native"
+        },
+        {
+            "language": "English",
+            "fluency": "Fluent"
+        },
+        {
+            "language": "Urdu",
+            "fluency": "Fluent"
+        },
+        {
+            "language": "Marathi",
+            "fluency": "Basic"
+        }
+    ]
+}

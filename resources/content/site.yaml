@@ -1,0 +1,55 @@
+name: Abbas Ali
+url: https://abbasali.net
+tagline: I run Ranium Systems, build things with Laravel, and help organize Laracon India.
+description: Abbas Ali is a Laravel developer from Nagpur, India. Director at Ranium Systems, co-organizer of Laracon India, and now learning Rust.
+location: Nagpur, India
+avatar: /images/abbas.jpg
+
+nav:
+  - label: blog
+    url: /blog/
+  - label: news
+    url: /news/
+  - label: speaking
+    url: /speaking/
+  - label: teaching
+    url: /teaching/
+  - label: cv
+    url: /cv/
+
+socials:
+  - label: GitHub
+    url: https://github.com/abbasali
+  - label: X
+    url: https://x.com/_abbas
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/abbasali1/
+
+highlights:
+  - value: 20+ years
+    label: Building web apps since 2004
+  - value: Laracon India
+    label: Co-organizer
+  - value: Laravel Nagpur
+    label: 78 meetups since 2019
+  - value: Spluno
+    label: Expense app for iPhone & Android
+
+experience:
+  - title: Director
+    place: Ranium Systems
+    period: 2012 — now
+  - title: Adjunct Professor
+    place: Ramdeobaba University
+    period: 2025 — now
+  - title: Technical Manager
+    place: Sanisoft Technologies
+    period: 2004 — 2012
+
+google_analytics: G-EEKWS23J0X
+
+giscus:
+  repo: abbasali/abbasali.github.io
+  repo_id: R_kgDOPNWLpQ
+  category: Website Comments
+  category_id: DIC_kwDOPNWLpc4CtEN0
