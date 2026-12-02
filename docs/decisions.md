@@ -77,9 +77,11 @@ We chose this over generating a PDF on the server, which would need Typst or hea
 - It hides the nav, footer and buttons, and keeps entries from splitting across pages.
 - Links print as plain URLs.
 
-## 9. Comments still use the old repo's discussions
+## 9. Comments use Giscus on this repo
 
-Giscus points at `abbasali/abbasali.github.io` discussions, category "Website Comments", mapped by post title. That repo must stay public with discussions enabled, or the discussions need moving.
+Giscus stores comments as GitHub Discussions in `abbasali/abbasali-rust`, category "Announcements", mapped by post title. Only maintainers and the Giscus app can start discussions in that category.
+
+The Giscus GitHub app must have access to this repo (github.com/apps/giscus → Configure). The old Jekyll repo had no comments, so nothing was moved (checked 2 Dec 2026).
 
 ## 10. No email address on the site, for now
 
@@ -131,4 +133,4 @@ Draft new content in chat, get the owner's OK, then write the files.
   - The domain was added with pre-verification and no downtime, and `www` redirects to the root.
   - Keep the `_acme-challenge` CNAMEs forever (DNS only): Cloud uses them to renew certificates.
 - **Cutover:** on 2 Dec 2026 the root and `www` were switched from the GitHub Pages A records to CNAMEs for `to.laravel.cloud`, DNS only. `abbasali.net` is the environment's primary domain. The certificate (Google Trust Services) renews through the `_acme-challenge` records.
-- **Old site:** the GitHub Pages site in `abbasali/abbasali.github.io` no longer serves `abbasali.net`. Keep that repo public anyway: Giscus comments live in its discussions (§9).
+- **Old site:** the GitHub Pages site in `abbasali/abbasali.github.io` no longer serves `abbasali.net`, and nothing depends on that repo any more.

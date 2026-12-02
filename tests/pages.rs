@@ -84,3 +84,12 @@ async fn canonical_links_always_point_at_the_real_domain(app: Application) {
         .await
         .assert_see_html(r#"<link rel="canonical" href="https://abbasali.net/teaching/">"#);
 }
+
+#[laravel::test]
+async fn the_laravel_rust_post_is_published(app: Application) {
+    app.get("/blog/2026/rebuilt-with-laravel-rust/")
+        .await
+        .assert_ok()
+        .assert_see("I rebuilt my website with Laravel Rust")
+        .assert_see_html(r#"data-repo="abbasali/abbasali-rust""#);
+}

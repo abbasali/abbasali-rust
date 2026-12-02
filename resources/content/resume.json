@@ -126,8 +126,10 @@
             "description": "My personal site, built with Laravel Rust while I learn Rust.",
             "keywords": [
                 "Rust",
-                "Laravel Rust"
-            ]
+                "Laravel Rust",
+                "Open source"
+            ],
+            "url": "https://github.com/abbasali/abbasali-rust"
         },
         {
             "name": "Healthcare documentation platform",
