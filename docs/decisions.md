@@ -4,7 +4,7 @@ Why the site is built the way it is. Newest decisions go at the bottom. If you c
 
 ## 1. Laravel for Rust, served on Laravel Cloud (Dec 2026)
 
-The site used to be a Jekyll site (al-folio theme) on GitHub Pages, in `abbasali/abbasali.github.io`. It was ported to Laravel for Rust 0.1 (beta) when it came out.
+The site used to be a Jekyll site (al-folio theme) on GitHub Pages, in `abbasali/abbasali.github.io` (renamed to `abbasali/abbasali-jekyll` on 2 Dec 2026). It was ported to Laravel for Rust 0.1 (beta) when it came out.
 
 - It runs as a server on Laravel Cloud, production environment only. We chose not to build a static export, even though the framework could be used that way.
 - The domain is `abbasali.net`.
@@ -133,4 +133,5 @@ Draft new content in chat, get the owner's OK, then write the files.
   - The domain was added with pre-verification and no downtime, and `www` redirects to the root.
   - Keep the `_acme-challenge` CNAMEs forever (DNS only): Cloud uses them to renew certificates.
 - **Cutover:** on 2 Dec 2026 the root and `www` were switched from the GitHub Pages A records to CNAMEs for `to.laravel.cloud`, DNS only. `abbasali.net` is the environment's primary domain. The certificate (Google Trust Services) renews through the `_acme-challenge` records.
-- **Old site:** the GitHub Pages site in `abbasali/abbasali.github.io` no longer serves `abbasali.net`, and nothing depends on that repo any more.
+- **Old site:** turned off on 2 Dec 2026. GitHub won't disable Pages on a `username.github.io` repo or while a `gh-pages` branch exists, so the repo was renamed to `abbasali/abbasali-jekyll`, its "Deploy site" workflow was disabled and the `gh-pages` branch was deleted. Pages is now off and abbasali.github.io returns 404. The repo is kept for history only; nothing depends on it.
+- **Domain verification:** `abbasali.net` stays verified under the GitHub account's Pages settings (github.com/settings/pages). Keep it there so no one else can claim the domain for their own Pages site.
