@@ -1,0 +1,14 @@
+{% extends "layouts.app" %}
+
+{% block content %}
+    <h1 class="text-4xl font-bold tracking-tight">Blog</h1>
+    <p class="mt-3 text-lg text-body">Notes on Laravel, Rust, running a company and the community.</p>
+
+    <div class="mt-10 flex max-w-[720px] flex-col gap-4">
+        {% for post in posts %}
+            {% include "partials.post_card" %}
+        {% else %}
+            <p class="text-muted">Nothing here yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{ head() }}
+        <script>
+            try {
+                const theme = localStorage.getItem('theme');
+                const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', dark);
+            } catch {
+                document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);
+            }
+        </script>
+        <link rel="icon" type="image/png" href="/favicon.png">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500&display=swap">
+        {{ vite("resources/css/app.css", "resources/js/app.ts") }}
+        {% if site.google_analytics and is_production %}
+            <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', {{ site.google_analytics|js }});
+            </script>
+        {% endif %}
+    </head>
+    <body class="bg-page font-sans text-ink">
+        <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-page">Skip to content</a>
+
+        <div class="mx-auto flex min-h-screen max-w-[960px] flex-col px-4 sm:px-6">
+            {% include "partials.header" %}
+
+            <main id="content" class="flex-1 pb-16 pt-10 sm:pt-14">
+                {% block content %}{% endblock %}
+            </main>
+
+            {% include "partials.footer" %}
+        </div>
+    </body>
+</html>

@@ -1,14 +1,178 @@
 @import 'tailwindcss';
+@import './highlight.css';
 
-@source '../js';
+@source '../views';
 
 @source not '../../src';
 @source not '../../storage';
 @source not '../../target';
 
-@theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --page: #fafaf9;
+    --surface: #f4f4f5;
+    --line: #e4e4e7;
+    --line-strong: #d4d4d8;
+    --ink: #18181b;
+    --body: #3f3f46;
+    --muted: #52525b;
+    --accent: #c2410c;
+    --chip: #e4e4e7;
+    color-scheme: light;
+}
+
+.dark {
+    --page: #0c0c0e;
+    --surface: #16161a;
+    --line: #27272a;
+    --line-strong: #3f3f46;
+    --ink: #f4f4f5;
+    --body: #d4d4d8;
+    --muted: #a1a1aa;
+    --accent: #fb923c;
+    --chip: #27272a;
+    color-scheme: dark;
+}
+
+@theme inline {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-body: var(--body);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+    --color-chip: var(--chip);
+}
+
+@layer base {
+    html {
+        background: var(--page);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+/* Typography for Markdown rendered from resources/content. */
+.prose {
+    color: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+
+    & > * + * {
+        margin-top: 1.25em;
+    }
+
+    & h2,
+    & h3 {
+        color: var(--ink);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        margin-top: 2em;
+    }
+
+    & h2 {
+        font-size: 1.5rem;
+    }
+
+    & h3 {
+        font-size: 1.2rem;
+    }
+
+    & a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+
+        &:hover {
+            color: var(--accent);
+        }
+    }
+
+    & strong {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    & ul,
+    & ol {
+        padding-left: 1.25em;
+    }
+
+    & ul {
+        list-style: disc;
+    }
+
+    & ol {
+        list-style: decimal;
+    }
+
+    & li + li {
+        margin-top: 0.4em;
+    }
+
+    & li::marker {
+        color: var(--muted);
+    }
+
+    & blockquote {
+        border-left: 2px solid var(--line-strong);
+        padding-left: 1em;
+        color: var(--muted);
+    }
+
+    & :not(pre) > code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        background: var(--chip);
+        border-radius: 4px;
+        padding: 0.1em 0.35em;
+    }
+
+    & pre {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1em 1.25em;
+        overflow-x: auto;
+    }
+
+    & img {
+        border-radius: 10px;
+    }
+
+    & hr {
+        border-color: var(--line);
+    }
+
+    & table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+    }
+
+    & th,
+    & td {
+        border-bottom: 1px solid var(--line);
+        padding: 0.5em 0.75em 0.5em 0;
+        text-align: left;
+    }
 }
