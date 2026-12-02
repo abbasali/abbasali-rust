@@ -23,6 +23,16 @@ npm run dev
 
 The site runs at http://127.0.0.1:8000. Content edits show up on refresh.
 
+With Laravel Herd, proxy a `.test` domain to it (the Rust server must be running):
+
+```shell
+herd proxy abbasali http://127.0.0.1:8000 --secure
+```
+
+Then open https://abbasali.test.
+
+Why things are built the way they are: [docs/decisions.md](docs/decisions.md).
+
 ## Checks
 
 ```shell
