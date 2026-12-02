@@ -130,3 +130,5 @@ Draft new content in chat, get the owner's OK, then write the files.
   - DNS for `abbasali.net` is on Cloudflare, DNS only.
   - The domain was added with pre-verification and no downtime, and `www` redirects to the root.
   - Keep the `_acme-challenge` CNAMEs forever (DNS only): Cloud uses them to renew certificates.
+- **Cutover:** on 2 Dec 2026 the root and `www` were switched from the GitHub Pages A records to CNAMEs for `to.laravel.cloud`, DNS only. `abbasali.net` is the environment's primary domain. The certificate (Google Trust Services) renews through the `_acme-challenge` records.
+- **Old site:** the GitHub Pages site in `abbasali/abbasali.github.io` no longer serves `abbasali.net`. Keep that repo public anyway: Giscus comments live in its discussions (§9).
