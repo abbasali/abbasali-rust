@@ -67,6 +67,57 @@
     }
 }
 
+/* Printing (the CV's "Download PDF" button) always uses the light palette on A4. */
+@page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+}
+
+@media print {
+    :root,
+    .dark {
+        --page: #ffffff;
+        --surface: #ffffff;
+        --line: #e4e4e7;
+        --line-strong: #d4d4d8;
+        --ink: #18181b;
+        --body: #3f3f46;
+        --muted: #52525b;
+        --accent: #c2410c;
+        --chip: #f4f4f5;
+        color-scheme: light;
+    }
+
+    html {
+        font-size: 13px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    li,
+    dl > div,
+    .rounded-xl {
+        break-inside: avoid;
+    }
+
+    h2 {
+        break-after: avoid;
+    }
+
+    /* Fixed pixel sizes don't follow the smaller print root size... */
+    .text-\[15px\] {
+        font-size: 1rem;
+    }
+
+    .text-\[17px\] {
+        font-size: 1.1rem;
+    }
+
+    section {
+        margin-top: 1.75rem !important;
+    }
+}
+
 /* Typography for Markdown rendered from resources/content. */
 .prose {
     color: var(--body);

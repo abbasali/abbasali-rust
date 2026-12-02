@@ -48,7 +48,8 @@ async fn the_cv_renders_from_the_resume(app: Application) {
         .assert_ok()
         .assert_see("Adjunct Professor, School of Computer Science and Engineering")
         .assert_see("Laratix")
-        .assert_see("78 meetups so far");
+        .assert_see("78 meetups so far")
+        .assert_see_html("data-print");
 }
 
 #[laravel::test]

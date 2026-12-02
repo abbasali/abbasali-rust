@@ -28,16 +28,16 @@
         {% endif %}
     </head>
     <body class="bg-page font-sans text-ink">
-        <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-page">Skip to content</a>
+        <a href="#content" class="sr-only print:hidden focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-page">Skip to content</a>
 
-        <div class="mx-auto flex min-h-screen max-w-[960px] flex-col px-4 sm:px-6">
-            {% include "partials.header" %}
+        <div class="mx-auto flex min-h-screen max-w-[960px] flex-col px-4 sm:px-6 print:block print:min-h-0 print:max-w-none print:px-0">
+            <div class="print:hidden">{% include "partials.header" %}</div>
 
-            <main id="content" class="flex-1 pb-16 pt-10 sm:pt-14">
+            <main id="content" class="flex-1 pb-16 pt-10 sm:pt-14 print:p-0">
                 {% block content %}{% endblock %}
             </main>
 
-            {% include "partials.footer" %}
+            <div class="print:hidden">{% include "partials.footer" %}</div>
         </div>
     </body>
 </html>
