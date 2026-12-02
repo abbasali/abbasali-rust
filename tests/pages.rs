@@ -77,3 +77,10 @@ async fn public_files_are_served_before_content_pages(app: Application) {
         .assert_ok()
         .assert_see("Sitemap: https://abbasali.net/sitemap.xml");
 }
+
+#[laravel::test]
+async fn canonical_links_always_point_at_the_real_domain(app: Application) {
+    app.get("/teaching/")
+        .await
+        .assert_see_html(r#"<link rel="canonical" href="https://abbasali.net/teaching/">"#);
+}
