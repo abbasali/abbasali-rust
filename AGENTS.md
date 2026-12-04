@@ -39,7 +39,8 @@ Laravel Cloud, organisation Ranium Systems, application `abbasali.net`, environm
 
 ## Gotchas
 
-- **No bundled docs.** The `laravel-rust` 0.1.0 crate doesn't ship its Markdown docs, so `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh` points at a missing folder. Read the guides on GitHub, e.g. `gh api 'repos/laravel/rust-framework/contents/docs/views.md?ref=0.x' -H 'Accept: application/vnd.github.raw'`. When the docs and the 0.1.0 API disagree, check the crate source in `~/.cargo/registry/src/*/laravel-rust*-0.1.0`.
+- **Framework docs.** Since 0.1.4 the `laravel-rust` crate ships its Markdown docs, and `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh` prints their folder. When the docs and the API disagree, check the crate source in `~/.cargo/registry/src/*/laravel-rust*-<version>`.
+- **New crates show up late.** Aikido Device Protection hides crates for their first few days, so a release made in the last day or two can't be resolved yet. A full `cargo update` fails if any dependency needs one; wait, or update crates one at a time with `cargo update -p <name>`.
 - **Trailing slashes.** `/blog` and `/blog/` are the same route. Registering both fails at startup.
 - **No catch-all routes.** A `/{page}/` route would shadow files in `public/` (robots.txt, favicon). Content pages are served by the fallback.
 - **Host check.** With `APP_ENV=production` the app only answers trusted hosts (see `trusted_hosts` in `src/app.rs`) and returns 400 for others. Set `APP_URL` correctly when testing a release build locally.
