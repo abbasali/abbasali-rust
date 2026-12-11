@@ -39,7 +39,7 @@ Laravel Cloud, organisation Ranium Systems, application `abbasali.net`, environm
 
 ## Gotchas
 
-- **Framework docs.** Since 0.1.4 the `laravel-rust` crate ships its Markdown docs, and `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh` prints their folder. When the docs and the API disagree, check the crate source in `~/.cargo/registry/src/*/laravel-rust*-<version>`.
+- **Framework docs.** Since 0.1.4 the `laravel-rust` crate ships its Markdown docs, and `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs` prints their folder. When the docs and the API disagree, check the crate source in `~/.cargo/registry/src/*/laravel-rust*-<version>`.
 - **New crates show up late.** Aikido Device Protection hides crates for their first few days, so a release made in the last day or two can't be resolved yet. A full `cargo update` fails if any dependency needs one; wait, or update crates one at a time with `cargo update -p <name>`.
 - **Trailing slashes.** `/blog` and `/blog/` are the same route. Registering both fails at startup.
 - **No catch-all routes.** A `/{page}/` route would shadow files in `public/` (robots.txt, favicon). Content pages are served by the fallback.
@@ -50,4 +50,4 @@ Laravel Cloud, organisation Ranium Systems, application `abbasali.net`, environm
 
 ## Skills
 
-Load `.agents/skills/writing-laravel-rust-apps` and `.agents/skills/testing-laravel-rust-apps` before changing Rust code.
+Load `.agents/skills/writing-laravel-rust-apps` and `.agents/skills/testing-laravel-rust-apps` before changing Rust code. To upgrade `laravel-rust`, follow `.agents/skills/upgrading-laravel-rust`.

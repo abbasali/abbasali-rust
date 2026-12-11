@@ -11,7 +11,7 @@ name = "app"
 
 [dependencies]
 comrak = { version = "1.2", default-features = false, features = ["syntect-fancy"] }
-laravel-rust = { version = "0.1", default-features = false, features = ["minijinja"] }
+laravel-rust = { version = "0.3", default-features = false, features = ["minijinja"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
