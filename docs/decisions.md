@@ -109,6 +109,7 @@ Only publish facts the owner confirmed or that his own sites state. Don't invent
 | Evalyst is open source (github.com/abbasali/evalyst) | The owner |
 | He is learning Rust and Laravel Rust; this site is his first Rust project | The owner |
 | Client projects are described without client names | The owner |
+| Forge to Laravel Cloud post (Dec 2026): migration facts, dates and costs. The client stays anonymous. Laravel approved the post through the Laravel Cloud Writer Program | The owner, the client's Laravel Cloud usage for the billing period from 21 Nov 2026, and Laravel's review |
 | Certificates and the Sphinx book are dropped from the resume | The owner |
 
 ## 12. Writing style

@@ -93,3 +93,12 @@ async fn the_laravel_rust_post_is_published(app: Application) {
         .assert_see("I rebuilt my website with Laravel Rust")
         .assert_see_html(r#"data-repo="abbasali/abbasali-rust""#);
 }
+
+#[laravel::test]
+async fn the_forge_to_cloud_post_is_published(app: Application) {
+    app.get("/blog/2026/forge-to-laravel-cloud/")
+        .await
+        .assert_ok()
+        .assert_see("Migrating a live Laravel application from Forge to Laravel Cloud")
+        .assert_see_html(r#"<a href="https://laravel.com/cloud/pricing" rel="sponsored">"#);
+}
